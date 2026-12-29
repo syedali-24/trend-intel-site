@@ -296,6 +296,90 @@
     max-width:1100px; margin:40px auto; padding:0 24px;
     color:var(--ink-dimmer); font-size:14px; display:none;
   }
+  /* ---------- TABS ---------- */
+  .tabs{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px;
+    display:flex; gap:10px;
+  }
+  .tab-btn{
+    flex:1;
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:14.5px; letter-spacing:0.04em;
+    padding:14px 12px;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--ink-dim);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab-btn:hover{ color:var(--ink); border-color:#3a3170; }
+  .tab-btn.active{
+    background:linear-gradient(135deg, var(--purple), var(--purple-soft));
+    border-color:transparent;
+    color:#fff;
+  }
+  .tab-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .tab-panel[hidden]{ display:none; }
+
+  /* ---------- CPI VISUAL REFERENCE ---------- */
+  .cpi-note{ margin-top:4px; }
+  .refs{ margin-top:48px; }
+  .ref-note{
+    padding:14px 16px;
+    border-radius:12px;
+    background:rgba(255,181,71,0.08);
+    border:1px solid rgba(255,181,71,0.35);
+    font-size:13.5px; line-height:1.6;
+    color:#ffd9a0;
+    margin-bottom:18px;
+  }
+  .ref-note b{ color:var(--gold); }
+  .ref-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+  }
+  .ref-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:10px 10px 14px;
+    min-width:0;
+  }
+  .ref-frame{
+    position:relative;
+    aspect-ratio:9/16;
+    border-radius:10px;
+    overflow:hidden;
+    background:linear-gradient(160deg, #241c4a, #0f0c22);
+    margin-bottom:10px;
+  }
+  .ref-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .ref-fallback{
+    position:absolute; left:12px; right:12px; top:50%;
+    transform:translateY(-50%);
+    text-align:center; font-weight:600; font-size:14px; line-height:1.35;
+    color:#fff; text-shadow:0 0 3px #000, 0 0 3px #000;
+  }
+  .ref-stat{ font-size:11px; color:var(--gold); margin:0 4px 6px; }
+  .ref-line{ font-size:12.5px; line-height:1.5; color:var(--ink-dim); margin:0 4px 6px; }
+  .ref-line b{ color:var(--ink); font-weight:600; }
+  .ref-link{ display:inline-block; margin:2px 4px 0; font-size:11px; color:#a99aff; text-decoration:none; }
+  .ref-link:hover{ text-decoration:underline; }
+  .ref-foot{ font-size:12.5px; line-height:1.6; color:var(--ink-dim); margin:16px 0 0; }
+  @media (max-width:800px){
+    .tab-btn{ font-size:13px; padding:13px 8px; }
+    .ref-grid{
+      display:flex; overflow-x:auto; gap:12px;
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch;
+      padding-bottom:8px;
+    }
+    .ref-card{ flex:0 0 250px; scroll-snap-align:start; }
+  }
 </style>
 </head>
 <body>
@@ -305,6 +389,11 @@
   <h1>Trend Intel<br><span>Ranked & Ready to Shoot</span></h1>
   <p class="sub">Every angle below is tied to something <b>actually trending this week</b> — a real viral moment, a real drop, a real search spike. Ranked by priority. Tap any offer to expand the full angle set, platform fit, and a ready-to-use opening line.</p>
 </header>
+
+<div class="tabs" role="tablist" aria-label="Offer type">
+  <button class="tab-btn active" id="tabbtn-weekly" role="tab" aria-selected="true" aria-controls="tab-weekly" data-tab="weekly">🔥 WEEKLY OFFERS</button>
+  <button class="tab-btn" id="tabbtn-cpi" role="tab" aria-selected="false" aria-controls="tab-cpi" data-tab="cpi">📲 CPI OFFERS</button>
+</div>
 
 <div class="controls">
   <div class="ctrl-group" id="platform-filters">
@@ -320,6 +409,7 @@
   <input class="search" id="search" placeholder="Search a brand…" />
 </div>
 
+<div class="tab-panel" id="tab-weekly" role="tabpanel" aria-labelledby="tabbtn-weekly">
 <div class="must-shoot">
   <h2>⚡ This Week's Must-Shoot Top 3</h2>
   <div class="must-grid">
@@ -979,25 +1069,27 @@
   </div>
 
 </div>
+</div><!-- /tab-weekly -->
 
 <!-- CPI-START: keep this section when the weekly offers are rebuilt -->
+<div class="tab-panel" id="tab-cpi" role="tabpanel" aria-labelledby="tabbtn-cpi" hidden>
 <div class="must-shoot" id="cpi">
-  <h2>📲 CPI Rewarded Apps: Vibe Hooks · Updated Dec 29</h2>
+  <h2>📲 CPI Must-Shoot Top 3 · Updated Dec 29</h2>
   <div class="must-grid">
     <div class="must-card">
       <div class="must-rank">01</div>
-      <div class="must-brand">Show, don’t fake</div>
-      <div class="must-hook">If the item is on screen because of the app, the app must really have paid for it. If it didn’t, say so. That’s the joke.</div>
+      <div class="must-brand">Freecash — The Suspicious Mum</div>
+      <div class="must-hook">“my mum asking who keeps sending me money when it’s literally freecash”. One account got at least five clips past 1M views with this line.</div>
     </div>
     <div class="must-card">
       <div class="must-rank">02</div>
-      <div class="must-brand">Film it like this</div>
-      <div class="must-hook">5–8 seconds, no talking, plain white text with a black outline. Line two lands on the beat. On slideshows, keep the app for slide 5 or later.</div>
+      <div class="must-brand">Freecash — Level 200 Did</div>
+      <div class="must-hook">Hauls are everywhere this week. Hold up the whole pile, let someone ask who bought it, and answer with your game level. Post before New Year.</div>
     </div>
     <div class="must-card">
       <div class="must-rank">03</div>
-      <div class="must-brand">Before you post</div>
-      <div class="must-hook">Turn on content disclosure and start the caption with #ad. Use your own clips, new wording each time, and nothing aimed at under-18s.</div>
+      <div class="must-brand">TesterUp — YES I WAS</div>
+      <div class="must-hook">“weren’t you broke last week?” / “YES I WAS”. Vibe through line one, then the smile, the bag and your real cash-out on the beat.</div>
     </div>
   </div>
 </div>
@@ -1014,7 +1106,7 @@
           <span class="payout mono">CPI · Rewarded app</span>
         </div>
         <div class="tags">
-          <span class="tag urgency">⏱ Suspicious-mum hook is the strongest right now · “2027 wish” trend is live this week</span>
+          <span class="tag urgency">⏱ Christmas hauls are peaking now · post the haul hook before New Year</span>
           <span class="tag tiktok"><span class="dot"></span>TikTok</span>
           <span class="tag instagram"><span class="dot"></span>IG Reels</span>
           <span class="tag youtube"><span class="dot"></span>YouTube</span>
@@ -1027,36 +1119,36 @@
       <div class="offer-body-inner">
 
         <div class="angle">
-          <div class="angle-hook">🔥 <b>The suspicious mum.</b> A smirking selfie, then a look off camera as if she just walked in. One account posted this line over different clips on Oct 28 and at least five passed 1M views. Only use it if you’ve really cashed out more than once.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> three versions at 2.1M views each</span><span><b>Format:</b> 5–8 sec vibe clip, text on top</span></div>
-          <div class="starter">my mum asking who keeps sending me gift cards when it’s literally freecash</div>
+          <div class="angle-hook">🔥 <b>The suspicious mum.</b> Smirk like you’re hiding something, then look off to the side as if she just walked in. One account ran this line over different clips on Oct 28 and at least five passed 1M views.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> three versions at 2.1M views each, Oct 28</span><span><b>Format:</b> 5–8 sec selfie, text mid-screen</span></div>
+          <div class="starter">my mum asking who keeps sending me money when it’s literally freecash</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>“Who paid for that?”</b> Vibe through line one. On the beat, lift the coffee, lashes or phone case into frame for line two. The item has to be something the app really paid for.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> quote-and-reply text, 2.4M views</span><span><b>Format:</b> two-line text, item reveal on the beat</span></div>
-          <div class="starter">“who paid for that?” / level 40 did</div>
+          <div class="angle-hook"><b>Level 200 did.</b> Open with the whole pile in your arms: the bag, the earbuds, the perfume. Someone asks on line one. On the beat, lift your favourite item for line two.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> Christmas hauls, 46.1M views from 892 creators this month</span><span><b>Format:</b> haul clip, two-line text</span></div>
+          <div class="starter">“omg who got you all that for christmas??” / level 200 did</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>The honest flex.</b> Outfit check with a nice bag, then tell the truth about it. The bag gets the attention, the twist gets the comments. Change the months to your real number.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> handbag outfit check, 2.4M views</span><span><b>Format:</b> mirror clip, three lines of text</span></div>
-          <div class="starter">no, the app did not buy the bag / the bag was 8 months of saving / the app bought the coffee</div>
+          <div class="angle-hook"><b>Best case scenario.</b> Lip-sync Druski’s “scenario of the best case” line with the biggest grin you’ve got. The joke is getting paid for something you were doing anyway.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> “he wanna pay full price” sound, top clip 6.9M, Nov 15</span><span><b>Format:</b> lip-sync selfie, one block of text</span></div>
+          <div class="starter">when i find out they’ll pay me for the games i already play in bed</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>1am, level 38.</b> No flex at all. Lie in bed, phone light on your face, no smile. It copies the shape of the biggest clip we found, about losing control while online shopping.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> “flow state” clip, 6.4M views</span><span><b>Format:</b> dark bedroom loop, one block of text</span></div>
-          <div class="starter">that feeling when you download ONE game offer and suddenly it’s 1am and you’re on level 38</div>
+          <div class="angle-hook"><b>Am i fineeee?</b> Cosy selfie, hoodie up, nice things on the bed behind you. List your setup like it’s a problem when it clearly isn’t.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> “$0 in debt, am i fineeee?”, 1.9M views, Nov 28</span><span><b>Format:</b> 5-sec sofa selfie, one block of text</span></div>
+          <div class="starter">i’m 21, my job pays the bills and my games pay for the cute stuff. am i fineeee?</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>Slideshow: “you’re only 21”.</b> Slide 1, mirror selfie with the bag. Slide 2, the bag: “8 months of saving”. Slide 3, the gadget: “refurbished”. Slide 4, the nails: “my cousin does them”. Slide 5, the coffee: “gift card from freecash”. Slide 6: “which one did you guess wrong?” Use your own true answers.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> outfit-selfie money slideshow, 3.2M views</span><span><b>Format:</b> 6-slide photo post, app on slide 5</span></div>
-          <div class="starter">“you’re only 21, how do you afford all this?”</div>
+          <div class="angle-hook"><b>Slideshow: “you’re only 21”.</b> Slide 1, mirror selfie with the bag and the question. Slide 2, outfit: “my job pays the bills”. Slide 3, everything laid out on the bed: “my games pay for the fun stuff”. Slide 4, nails or earbuds: “this one was last week”. Slide 5, your own cash-out screen: “it’s freecash”. Slide 6: “what are you getting first?”</div>
+          <div class="angle-meta"><span><b>Trigger:</b> 7 of 10 viral app slideshows hold the app until slide 5 or later (Dec 23 study)</span><span><b>Format:</b> 6-slide photo post</span></div>
+          <div class="starter">“you’re only 21, how did you afford all this??”</div>
         </div>
 
-        <div class="skip-note">⚠️ Freecash’s partner rules ban earnings figures it doesn’t guarantee, fake proof, and ads that play on money stress. Breaking them can cost your account and commission already paid. No “$35 an hour”, no cash stacks, no “get paid to scroll”.</div>
+        <div class="skip-note">⚠️ Flex hard, but flex what’s yours: only show items and cash-outs you really got from the app. Freecash’s partner rules ban earnings figures it doesn’t guarantee, fake proof and ads that play on money stress, so leave out dollar amounts and the word “broke” here. Breaking them can cost your account and your commission.</div>
 
       </div>
     </div>
@@ -1072,7 +1164,7 @@
           <span class="payout mono">CPI · Rewarded app</span>
         </div>
         <div class="tags">
-          <span class="tag urgency">⏱ Day-count series can start any day · first payout is $60 under its terms</span>
+          <span class="tag urgency">⏱ “2026 Wrapped” hook works until about the first week of January</span>
           <span class="tag tiktok"><span class="dot"></span>TikTok</span>
           <span class="tag instagram"><span class="dot"></span>IG Reels</span>
           <span class="tag youtube"><span class="dot"></span>YouTube</span>
@@ -1085,43 +1177,43 @@
       <div class="offer-body-inner">
 
         <div class="angle">
-          <div class="angle-hook">🔥 <b>Who are you texting?</b> Phone glow on your face, tiny smile, nothing else moving. The second line lands on the beat.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> suspicious-person text, 2.1M views</span><span><b>Format:</b> dark selfie, two-line text</span></div>
-          <div class="starter">my boyfriend thinks i’m texting someone at 1am / i’m on level 38</div>
+          <div class="angle-hook">🔥 <b>YES I WAS.</b> Vibe through line one like you didn’t hear it. On the beat: big smile, bag or new earbuds up, line two in capitals. Finish on your own cash-out for the last second.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> question-and-comeback text, same shape as the 2.1M clips</span><span><b>Format:</b> 5–8 sec vibe clip, item reveal on the beat</span></div>
+          <div class="starter">“weren’t you broke last week?” / YES I WAS</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>The wait is the content.</b> TesterUp’s terms set the first payout at $60, so make a daily series out of not checking. Same spot, same face, new outfit, new day number.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> episodic series people come back to</span><span><b>Format:</b> daily 5-sec vibe clip</span></div>
-          <div class="starter">day 9 of not checking my testerup balance until it hits 60</div>
+          <div class="angle-hook"><b>Card declined? Try it again.</b> Start sulking in the car with line one on screen. Hard cut on the beat to you dressed up, sunglasses on, shopping bag on your arm. The original sound has cooled off, so use a newer one.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> “what do you mean my card been declined??”, 3.5M views, Nov 8</span><span><b>Format:</b> before-and-after beat cut</span></div>
+          <div class="starter">what do you mean my card been declined?? / try it again, my game just paid out</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>Overconfident walk, tiny win.</b> Hair flip or slow walk through a very normal kitchen, like you’ve just made millions. Then the second line.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> “how i been movin”, 1.6M views</span><span><b>Format:</b> slow-motion walk, two-line text</span></div>
-          <div class="starter">how i been moving since my first cash out / (it was tiny)</div>
+          <div class="angle-hook"><b>WHO is TesterUp.</b> A chat skit. Dad spots a payment and panics while you stay calm. Get a friend to play dad and save the punchline for the last message.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> “Dad didn’t know about the SideShift money”, 434K views, Dec 19</span><span><b>Format:</b> text-chat skit, 15–25 sec</span></div>
+          <div class="starter">dad: WHO is testerup and why are they sending you money</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>Jealous of finishers.</b> Blank stare in the car, no expression. The joke is being jealous of someone’s game progress.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> “had a good day until”, 4.2M views</span><span><b>Format:</b> car selfie, one block of text</span></div>
-          <div class="starter">had a good day until someone my age said they actually finish their game offers</div>
+          <div class="angle-hook"><b>My 2026 Wrapped.</b> One line per beat over clips of you out, dressed up, unboxing. End on the best thing you bought. Use your real numbers.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> Wrapped-style post at 415x the account’s usual likes, Dec 27</span><span><b>Format:</b> beat-cut recap, 8–10 sec</span></div>
+          <div class="starter">my 2026 wrapped / games finished: 9 / cash-outs: 4 / new bags: 1</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>Slideshow: guess the free one.</b> Slide 1, five items flat on the bed. Slides 2–5, one item each with only its price. Slide 6, reveal the one a gift card paid for and how long it took. Slide 7: “be honest, what did you guess?”</div>
-          <div class="angle-meta"><span><b>Trigger:</b> one-item-per-slide posts ending in a question, up to 8.8M views</span><span><b>Format:</b> 7-slide photo post, reveal on slide 6</span></div>
-          <div class="starter">one of these was free. guess which</div>
+          <div class="angle-hook"><b>Slideshow: ranked.</b> Slide 1, selfie with the title. Then count down from 5 to 1, one item per slide: coffee, lashes, phone case, earbuds, and the best one last. Slide 7, the app on your phone: “it’s testerup, you’re welcome”.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> countdowns that save the best for last: 8 money accounts, about 30x their usual views, Dec 28</span><span><b>Format:</b> 7-slide photo post</span></div>
+          <div class="starter">things my phone games paid for, ranked</div>
         </div>
 
-        <div class="skip-note">⚠️ The first payout needs a face check, and the site’s homepage says $55 while the terms say $60. No public partner rules were found, so clear hooks with your affiliate manager first.</div>
+        <div class="skip-note">⚠️ Use your own cash-out screen, never a borrowed one. The first payout is $60 under its terms (the homepage says $55) and needs a face check, so don’t promise same-day money. I found no public partner rules, so get the “broke” hook approved by your affiliate manager first.</div>
 
       </div>
     </div>
   </div>
 
   <!-- CPI 3 -->
-  <div class="offer" data-platforms="tiktok instagram youtube" data-heat="1" data-name="earncash up earncashup cpi rewarded app">
+  <div class="offer" data-platforms="tiktok instagram youtube" data-heat="2" data-name="earncash up earncashup cpi rewarded app">
     <div class="offer-head">
       <div class="rank mono">03</div>
       <div class="brand-block">
@@ -1130,54 +1222,131 @@
           <span class="payout mono">CPI · Rewarded app</span>
         </div>
         <div class="tags">
-          <span class="tag urgency">⏱ “2027 wish” trend is freshest until early January</span>
+          <span class="tag urgency">⏱ “2027 wish” is the freshest trend here · post it before early January</span>
           <span class="tag tiktok"><span class="dot"></span>TikTok</span>
           <span class="tag instagram"><span class="dot"></span>IG Reels</span>
           <span class="tag youtube"><span class="dot"></span>YouTube</span>
         </div>
       </div>
-      <div class="heat"><span class="flame on">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span></div>
+      <div class="heat"><span class="flame on">🔥</span><span class="flame on">🔥</span><span class="flame">🔥</span></div>
       <div class="chevron">▾</div>
     </div>
     <div class="offer-body">
       <div class="offer-body-inner">
 
         <div class="angle">
-          <div class="angle-hook">🔥 <b>One photo, one question.</b> A single still selfie with no movement. The comments do the work, so answer the first ten yourself.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> “BEST thing you’ve ever spent your money on”, 6.1M views</span><span><b>Format:</b> single photo with text</span></div>
-          <div class="starter">what’s the BEST thing you ever got with a gift card? idc if it was $5 or $50</div>
+          <div class="angle-hook">🔥 <b>2027 wish.</b> Straight face on the question. On the beat, cut to you in bed with your gadgets and shopping bags around you, phone in hand, huge grin.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> fresh trend: 215 creators in 7 days, top clip 1.6M, Dec 22</span><span><b>Format:</b> beat-cut transition, 8–11 sec</span></div>
+          <div class="starter">“what’s your wish for 2027?” / getting paid to play games in bed</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>We don’t gatekeep.</b> Lean in like you’re about to whisper, then cut to the app opening on your phone.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> games-app clip, 430K views</span><span><b>Format:</b> lean-in selfie, then phone shot</span></div>
-          <div class="starter">POV: you found the app before the group chat did / fine, i’ll share</div>
+          <div class="angle-hook"><b>Payday, but it’s your games.</b> Walk in with every parcel in your arms, drop the pile on the bed, then hold your favourite up to the camera.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> hauls that open on the whole pile: 5 accounts, about 30x their usual views</span><span><b>Format:</b> haul opener, one line of text</span></div>
+          <div class="starter">POV: it’s payday but your games are paying</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>Say how you paid.</b> Glasses on, side-eye, count on your fingers. It answers the question everyone wants to ask.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> “socially acceptable to ask”, 1.1M views</span><span><b>Format:</b> straight-faced selfie, two-part text</span></div>
-          <div class="starter">i wish it was socially acceptable to ask how people paid for things / i’ll go first: job, sale rack, game app</div>
+          <div class="angle-hook"><b>Driver, take me to the mall.</b> Big sunglasses, nice bag, very normal ride: the bus, a trolley, your friend’s back seat. The trend is fading, so film it this week or skip it.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> “driver take me to chanel”, 2.8M views, Dec 23</span><span><b>Format:</b> lip-sync in any vehicle</span></div>
+          <div class="starter">my cash-out just landed. driver, take me to the mall</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>2027 wish, small version.</b> Hold the question on screen, then cut on the beat. Everyone else cuts to cash. You cut to an iced coffee.</div>
-          <div class="angle-meta"><span><b>Trigger:</b> fresh trend: 215 creators in 7 days, top clip 1.6M</span><span><b>Format:</b> beat-cut transition, post before early January</span></div>
-          <div class="starter">what’s your wish for 2027?</div>
+          <div class="angle-hook"><b>Like i haven’t already said it.</b> Slow blink, annoyed face, new item in your hand. It’s a twist on the mum line, so it’s a good second version when that one takes off.</div>
+          <div class="angle-meta"><span><b>Trigger:</b> “like I haven’t already said”, 1.6M views, Oct 28</span><span><b>Format:</b> 5–8 sec selfie, one block of text</span></div>
+          <div class="starter">my roommate asking how i keep buying stuff like i haven’t already said “earncash up”</div>
         </div>
 
         <div class="angle">
-          <div class="angle-hook"><b>Slideshow: things i don’t buy.</b> Slide 1, selfie with the title. Slides 2–4, new phone every year, full-price clothes, weekday delivery. Slide 5, coffee out, unless it’s on a gift card from the app. Slide 6: “what’s on your list?”</div>
-          <div class="angle-meta"><span><b>Trigger:</b> working for 7 accounts now, about 8x their usual views</span><span><b>Format:</b> 6-slide photo post, app on slide 5</span></div>
-          <div class="starter">things i don’t buy at 21 because i’m saving for a laptop</div>
+          <div class="angle-hook"><b>Slideshow: finish the sentence.</b> Slide 1, selfie with fresh nails and half a sentence. Slide 2, nails close up: “…nails. my phone does”. Slide 3, earbuds: “it got me these too”. Slide 4, you in bed playing: “this is me working”. Slide 5, the app: “earncash up”. Slide 6: “what would you get first?”</div>
+          <div class="angle-meta"><span><b>Trigger:</b> half-a-sentence covers, working for 3 accounts, Dec 27</span><span><b>Format:</b> 6-slide photo post, app on slide 5</span></div>
+          <div class="starter">btw, i’m 21 and i don’t pay for my own…</div>
         </div>
 
-        <div class="skip-note">⚠️ Google Play shows about 2.2 stars from 19 reviews, and one reviewer says £50 is needed to cash out. Do one full cash-out yourself before sending traffic. Never say it’s quick or easy money.</div>
+        <div class="skip-note">⚠️ Google Play shows about 2.2 stars from 19 reviews, and one reviewer says £50 is needed to cash out. Do one full cash-out yourself first. It protects you, and it gives you the real screen these hooks need.</div>
 
       </div>
     </div>
   </div>
 
+  <div class="skip-note cpi-note">⚠️ <b>Before you post:</b> switch on TikTok’s content disclosure and start the caption with #ad. Film your own clips, change the wording each time, and keep it to adults only.</div>
+
+</div>
+
+<div class="must-shoot refs" id="cpi-refs">
+  <h2>👀 Visual Reference: What These Clips Look Like</h2>
+  <div class="ref-note">
+    <b>For visual reference only.</b> Where a clip says “cshapp”, change it to whatever offer you’re promoting. The names on screen don’t matter here. Copy the pose, the text placement and the pacing, and film your own version instead of reposting. The Cash App quiz itself is widely reported as a scam, so borrow the style and never promote that quiz.
+  </div>
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">my mum asking who keeps sending me money when it’s literally the cshapp quiz</span><iframe data-src="https://www.tiktok.com/player/v1/7701549791754341665?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @gsb6jhualnh" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">2.1M VIEWS · OCT 28</div>
+      <div class="ref-line"><b>On screen:</b> my mum asking who keeps sending me money when it’s literally the cshapp quiz</div>
+      <div class="ref-line"><b>Copy:</b> Arm’s-length selfie in a normal kitchen, text mid-screen.</div>
+      <div class="ref-line"><b>Your version:</b> …when it’s literally [your offer]</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@gsb6jhualnh/video/7701549791754341665" target="_blank" rel="noopener">@gsb6jhualnh on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">my mum asking who keeps sending me money like I haven’t already said “the cshapp quiz”</span><iframe data-src="https://www.tiktok.com/player/v1/7701555379007720737?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @gsb6jhualnh" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">1.6M VIEWS · OCT 28</div>
+      <div class="ref-line"><b>On screen:</b> my mum asking who keeps sending me money like I haven’t already said “the cshapp quiz”</div>
+      <div class="ref-line"><b>Copy:</b> Annoyed face, hand moving, necklace catching the light.</div>
+      <div class="ref-line"><b>Your version:</b> …already said “[your offer]”</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@gsb6jhualnh/video/7701555379007720737" target="_blank" rel="noopener">@gsb6jhualnh on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">What do you mean my card been declined??</span><iframe data-src="https://www.tiktok.com/player/v1/7705730005799619853?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @sharkboi_jake" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">3.5M VIEWS · NOV 8</div>
+      <div class="ref-line"><b>On screen:</b> What do you mean my card been declined??</div>
+      <div class="ref-line"><b>Copy:</b> Car selfie, earphones in, zero smile. Good one for boys.</div>
+      <div class="ref-line"><b>Your version:</b> …try it again, [your offer] just paid out</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@sharkboi_jake/video/7705730005799619853" target="_blank" rel="noopener">@sharkboi_jake on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">When he finds out my birthday and valentines day are a week apart</span><iframe data-src="https://www.tiktok.com/player/v1/7708462202109299982?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @a.sias1a" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">6.9M VIEWS · NOV 15</div>
+      <div class="ref-line"><b>On screen:</b> When he finds out my birthday and valentines day are a week apart</div>
+      <div class="ref-line"><b>Copy:</b> Huge grin, both hands up, lip-syncing the sound.</div>
+      <div class="ref-line"><b>Your version:</b> when i find out [your offer] pays me to play</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@a.sias1a/video/7708462202109299982" target="_blank" rel="noopener">@a.sias1a on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">“what’s your wish for 2027?”</span><iframe data-src="https://www.tiktok.com/player/v1/7722048941889441042?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @darkchocolate974" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">1.6M VIEWS · DEC 22</div>
+      <div class="ref-line"><b>On screen:</b> “what’s your wish for 2027?”</div>
+      <div class="ref-line"><b>Copy:</b> Nice outfit, calm face, then the cut on the beat.</div>
+      <div class="ref-line"><b>Your version:</b> Same question, then your bag, gadgets and phone</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@darkchocolate974/video/7722048941889441042" target="_blank" rel="noopener">@darkchocolate974 on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">…$0 in debt, am i fineeee?</span><iframe data-src="https://www.tiktok.com/player/v1/7713349147025280270?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @lifewithliaj" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">1.9M VIEWS · NOV 28</div>
+      <div class="ref-line"><b>On screen:</b> …$0 in debt, am i fineeee?</div>
+      <div class="ref-line"><b>Copy:</b> Cosy robe on the bed, looking away from the camera.</div>
+      <div class="ref-line"><b>Your version:</b> …and [your offer] pays for the cute stuff. am i fineeee?</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@lifewithliaj/video/7713349147025280270" target="_blank" rel="noopener">@lifewithliaj on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">driver take me to chanel</span><iframe data-src="https://www.tiktok.com/player/v1/7722317308621868319?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @marissareaves" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">2.8M VIEWS · DEC 23</div>
+      <div class="ref-line"><b>On screen:</b> driver take me to chanel</div>
+      <div class="ref-line"><b>Copy:</b> Wide shot, text up top, one short line.</div>
+      <div class="ref-line"><b>Your version:</b> my [your offer] cash-out landed. driver…</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@marissareaves/video/7722317308621868319" target="_blank" rel="noopener">@marissareaves on TikTok ↗</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-frame"><span class="ref-fallback">my room after trying out that block blast method</span><iframe data-src="https://www.tiktok.com/player/v1/7692994826400288031?rel=0&amp;description=0&amp;music_info=0" title="TikTok clip by @piperwallas" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>
+      <div class="ref-stat mono">1.2M VIEWS · OCT 5</div>
+      <div class="ref-line"><b>On screen:</b> my room after trying out that block blast method</div>
+      <div class="ref-line"><b>Copy:</b> No face at all. A slow pan over a nice room.</div>
+      <div class="ref-line"><b>Your version:</b> my room after a month on [your offer]</div>
+      <a class="ref-link mono" href="https://www.tiktok.com/@piperwallas/video/7692994826400288031" target="_blank" rel="noopener">@piperwallas on TikTok ↗</a>
+    </div>
+  </div>
+  <p class="ref-foot">Clips play from TikTok, so they need TikTok to be available where you are. Spot the pattern: plain white text in the middle, a face that barely moves, and a person or a room in the first second, never the app.</p>
+</div>
 </div>
 <!-- CPI-END -->
 
@@ -1191,6 +1360,7 @@
   const offers = Array.from(document.querySelectorAll('.offer'));
   let activePlatform = 'all';
   let activeHeat = 0;
+  let activeTab = 'weekly';
 
   document.querySelectorAll('.offer-head').forEach(head=>{
     head.addEventListener('click', ()=>{
@@ -1201,6 +1371,7 @@
   function applyFilters(){
     const query = document.getElementById('search').value.trim().toLowerCase();
     let visibleCount = 0;
+    const activePanel = document.getElementById('tab-' + activeTab);
     offers.forEach(o=>{
       const platforms = o.dataset.platforms.split(' ');
       const heat = parseInt(o.dataset.heat, 10);
@@ -1210,7 +1381,7 @@
       const searchMatch = query === '' || name.includes(query);
       const show = platformMatch && heatMatch && searchMatch;
       o.classList.toggle('hidden', !show);
-      if(show) visibleCount++;
+      if(show && activePanel.contains(o)) visibleCount++;
     });
     document.getElementById('empty-state').style.display = visibleCount === 0 ? 'block' : 'none';
   }
@@ -1234,6 +1405,38 @@
   });
 
   document.getElementById('search').addEventListener('input', applyFilters);
+
+  // Reference clips load only when the CPI tab is open and the card is close to view
+  function loadRef(f){ if(!f.src){ f.src = f.dataset.src; } }
+  const refFrames = document.querySelectorAll('.ref-frame iframe');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ loadRef(e.target); io.unobserve(e.target); } });
+    }, { rootMargin:'300px' });
+    refFrames.forEach(f=>io.observe(f));
+  } else {
+    refFrames.forEach(loadRef);
+  }
+
+  function showTab(name){
+    activeTab = name;
+    document.querySelectorAll('.tab-btn').forEach(b=>{
+      const on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p=>{ p.hidden = p.id !== 'tab-' + name; });
+    applyFilters();
+  }
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      showTab(b.dataset.tab);
+      history.replaceState(null, '', b.dataset.tab === 'cpi' ? '#cpi-offers' : location.pathname + location.search);
+    });
+  });
+  function tabFromHash(){ showTab(location.hash === '#cpi-offers' ? 'cpi' : 'weekly'); }
+  window.addEventListener('hashchange', tabFromHash);
+  if(location.hash === '#cpi-offers') tabFromHash();
 </script>
 
 </body>
